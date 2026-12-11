@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive odd integer and let $G$ be a finite simple undirected connected graph on $[n]=\\{1,\\ldots,n\\}$",
+      "id": "positive-odd-order",
+      "lean_fragment": "  ∀ k : ℕ,\n    let vertexCount := 2 * k + 1\n    let baseVertex : Fin vertexCount := ⟨0, Nat.succ_pos (2 * k)⟩\n    ∀ G : SimpleGraph (Fin vertexCount),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be a positive odd integer and let $G$ be a finite simple undirected connected graph on $[n]=\\{1,\\ldots,n\\}$ with exactly $\\frac{3(n-1)}{2}$ edges.",
+      "id": "comparison-class",
+      "lean_fragment": "    ∀ G : SimpleGraph (Fin vertexCount),\n      G.Connected →\n      Nat.card {p : Fin vertexCount × Fin vertexCount //\n        p.1 < p.2 ∧ G.Adj p.1 p.2} = 3 * k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $H$ on $[n]$, let $N(H)$ be the number of facets of the symmetric edge polytope $P_H=\\operatorname{conv}\\{\\pm(e_i-e_j):\\{i,j\\}\\in E(H)\\}$, where $e_i$ is the standard basis vector indexed by $i$ of $\\mathbb{R}^n$.",
+      "id": "facet-count",
+      "lean_fragment": "      Nat.card {f : Fin vertexCount → ℤ //\n        f baseVertex = 0 ∧\n        (∀ u v, G.Adj u v → |f u - f v| ≤ 1) ∧\n        (∀ u v, Relation.ReflTransGen\n          (fun a b => G.Adj a b ∧ |f a - f b| = 1) u v)} ≤ 6 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full windmill $\\mathrm{WM}(n)$ is formed by identifying one vertex from each of $\\frac{n-1}{2}$ otherwise disjoint triangles at a common vertex.",
+      "id": "windmill-attains-bound",
+      "lean_fragment": "  ∀ k : ℕ,\n    let vertexCount := 2 * k + 1\n    let baseVertex : Fin vertexCount := ⟨0, Nat.succ_pos (2 * k)⟩\n    ∀ G : SimpleGraph (Fin vertexCount),\n      G.Connected →\n      Nat.card {p : Fin vertexCount × Fin vertexCount //\n        p.1 < p.2 ∧ G.Adj p.1 p.2} = 3 * k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $n$ and every such $G$, the full windmill attains the maximum facet count, so\n\n$$N(G)\\le N(\\mathrm{WM}(n)).$$",
+      "id": "universal-maximality",
+      "lean_fragment": "    ∀ G : SimpleGraph (Fin vertexCount),\n      G.Connected →\n      Nat.card {p : Fin vertexCount × Fin vertexCount //\n        p.1 < p.2 ∧ G.Adj p.1 p.2} = 3 * k →\n      Nat.card {f : Fin vertexCount → ℤ //\n        f baseVertex = 0 ∧\n        (∀ u v, G.Adj u v → |f u - f v| ≤ 1) ∧\n        (∀ u v, Relation.ReflTransGen\n          (fun a b => G.Adj a b ∧ |f a - f b| = 1) u v)} ≤ 6 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 3$, Proposition 5.5 gives $N(\\mathrm{WM}(n))=6^{(n-1)/2}$, making the conjecture equivalent to the upper bound $N(G)\\le 6^{(n-1)/2}$.",
+      "id": "numeric-windmill-benchmark",
+      "lean_fragment": "        (∀ u v, Relation.ReflTransGen\n          (fun a b => G.Adj a b ∧ |f a - f b| = 1) u v)} ≤ 6 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=1$, the two graphs coincide.",
+      "id": "one-vertex-boundary",
+      "lean_fragment": "  ∀ k : ℕ,\n    let vertexCount := 2 * k + 1\n    let baseVertex : Fin vertexCount := ⟨0, Nat.succ_pos (2 * k)⟩\n    ∀ G : SimpleGraph (Fin vertexCount),\n      G.Connected →\n      Nat.card {p : Fin vertexCount × Fin vertexCount //\n        p.1 < p.2 ∧ G.Adj p.1 p.2} = 3 * k →\n      Nat.card {f : Fin vertexCount → ℤ //\n        f baseVertex = 0 ∧\n        (∀ u v, G.Adj u v → |f u - f v| ≤ 1) ∧\n        (∀ u v, Relation.ReflTransGen\n          (fun a b => G.Adj a b ∧ |f a - f b| = 1) u v)} ≤ 6 ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-993f788b8f1a7df3f7d2a8187d38cef4ff9e480e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the number of normalized integer labelings of each eligible graph with the count for the full windmill. It uses the known windmill count and makes the one-vertex case explicit.",
+      "credit": "Benjamin Braun and Kaitlin Bruegge posed the conjecture and computed the facet count of the full windmill. The integer-labeling characterization of facets is due to Akihiro Higashitani, Katharina Jochemko, and Mateusz Michałek.",
+      "motivation": "Graphs with the same number of vertices and edges can produce symmetric edge polytopes with very different facet counts. The conjecture asks whether triangles joined at one common vertex attain the largest count among connected simple graphs of the prescribed odd order and size.",
+      "statement": "For every such $n$ and every such $G$, the full windmill attains the maximum facet count, so\n\n$$N(G)\\le N(\\mathrm{WM}(n)).$$\n\nFor $n\\ge 3$, Proposition 5.5 gives $N(\\mathrm{WM}(n))=6^{(n-1)/2}$, making the conjecture equivalent to the upper bound $N(G)\\le 6^{(n-1)/2}$. For $n=1$, the two graphs coincide.",
+      "title": "Braun–Bruegge Conjecture 5.6 on full windmills and facet counts"
+    },
+    "zh": {
+      "contribution": "形式化命题用规范化整数标号的数目表示棱面数，将每个合格图与满风车图比较。比较采用已有的满风车图棱面计数，并单独说明单顶点情形。",
+      "credit": "Benjamin Braun 与 Kaitlin Bruegge 提出此猜想，并计算了满风车图的棱面数。用整数标号刻画棱面的结果归于 Akihiro Higashitani、Katharina Jochemko 与 Mateusz Michałek。",
+      "motivation": "顶点数与边数相同的图，其对称边多胞体的棱面数可能相差很大。本猜想询问，在指定奇数顶点数和指定边数的连通简单图中，由多个三角形在一个公共顶点粘合得到的满风车图，是否取得最大棱面数。",
+      "statement": "对每个这样的 $n$ 及每个满足条件的 $G$，满风车图取得最大棱面数，即\n\n$$N(G)\\le N(\\mathrm{WM}(n)).$$\n\n当 $n\\ge 3$ 时，命题 5.5 给出 $N(\\mathrm{WM}(n))=6^{(n-1)/2}$，因此猜想等价于上界 $N(G)\\le 6^{(n-1)/2}$。当 $n=1$ 时，两图相同。",
+      "title": "关于满风车图棱面数极大性的 Braun–Bruegge 猜想 5.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064020-8005-FullWindmillsMaximizeSymmetricEdgePolytopeFacets",
+  "review_scope": {
+    "boundary_cases": "At order one the only graph agrees with the singleton full windmill and has a single normalized labeling. At order three the size condition forces the triangle. Larger odd orders are all covered by the same binders.",
+    "correspondence": {
+      "conclusion": "Every graph in the fixed-order, fixed-size class has facet count at most that of the full windmill. The benchmark is six raised to the number of triangles, with the trivial singleton treated separately.",
+      "correspondence": "Sorted adjacent endpoint pairs count undirected edges once. Setting the base label to zero chooses one representative up to addition of a common constant. Reachability along adjacent vertices with label difference of absolute value one captures the spanning connected tight-edge graph.",
+      "definitions": "The source defines the polytope as the convex hull of the signed differences of standard basis vectors indexed by edges. The target represents its facet count by normalized integer labelings via the source’s facet characterization.",
+      "hypotheses": "The graph is finite, simple, undirected and connected. Its positive odd order is twice the natural parameter plus one. Its edge count is exactly three times that parameter.",
+      "reviewer": "site-review-P7Uj8qYuDfvbd6MPdeA16iWoHEXuRl1FJxmvjvrqnC8",
+      "scope": "The target represents the separately posed fixed-edge conjecture on page twenty-one. The all-edge-count odd-order conjecture is stronger, and the earlier binomial-sum conjecture has a different quantified domain.",
+      "source_statement": "The fourth arXiv version, Section Five, page twenty-one, Conjecture Five dot Six, asserts that the full windmill is a facet maximizer at the prescribed odd order and number of edges."
+    },
+    "dependencies": "The comparison class is explained in Definition One dot One and around the conjecture. Definition Two dot One and Theorem Two dot Three give the polytope and facet-label correspondence. Definition Five dot Four and Proposition Five dot Five specify the full windmill and its facet count.",
+    "domains": "The order parameter is a natural number. Vertices form a finite type indexed from zero. Graphs have simple adjacency and labelings take integer values. Both sides of the resulting comparison are natural numbers.",
+    "nonvacuity": "At each order the full windmill is an eligible competitor. Normalized labelings form a finite set because paths from the base vertex give a uniform bound on the absolute value of each label.",
+    "preparer": "site-publication-993f788b8f1a7df3f7d2a8187d38cef4ff9e480e",
+    "reviewer": "site-review-P7Uj8qYuDfvbd6MPdeA16iWoHEXuRl1FJxmvjvrqnC8",
+    "source_sha256": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be",
+    "target_digest": "c3f84cb78ed9a41129634aaa74730001aae630db594a836ecc8952237438bdf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Braun",
+      "Kaitlin Bruegge"
+    ],
+    "locator": "Section Five, page twenty-one, Conjecture Five dot Six.",
+    "path": "README.md",
+    "prior_credit": "Benjamin Braun and Kaitlin Bruegge posed the conjecture and computed the full windmill facet count in Proposition Five dot Five. The target counts normalized integer labelings using the facet characterization credited to Akihiro Higashitani, Katharina Jochemko, and Mateusz Michałek in Theorem Two dot Three.",
+    "revision": "993f788b8f1a7df3f7d2a8187d38cef4ff9e480e",
+    "sha256": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be"
+  },
+  "source_digest": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be",
+  "sources": {
+    "README.md": {
+      "sha256": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    let vertexCount := 2 * k + 1\n    let baseVertex : Fin vertexCount := ⟨0, Nat.succ_pos (2 * k)⟩\n    ∀ G : SimpleGraph (Fin vertexCount),\n      G.Connected →\n      Nat.card {p : Fin vertexCount × Fin vertexCount //\n        p.1 < p.2 ∧ G.Adj p.1 p.2} = 3 * k →\n      Nat.card {f : Fin vertexCount → ℤ //\n        f baseVertex = 0 ∧\n        (∀ u v, G.Adj u v → |f u - f v| ≤ 1) ∧\n        (∀ u v, Relation.ReflTransGen\n          (fun a b => G.Adj a b ∧ |f a - f b| = 1) u v)} ≤ 6 ^ k\n",
+    "state": "preparing",
+    "target_digest": "c3f84cb78ed9a41129634aaa74730001aae630db594a836ecc8952237438bdf5"
+  },
+  "target_id": "proposition"
+}

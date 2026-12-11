@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural parameter starts at zero, which gives one vertex. Its next value gives the three-vertex triangle case.",
+      "clause": "positive-odd-order",
+      "conclusion": "The bound is asserted at every positive odd order for each graph that meets the connectivity and size requirements.",
+      "definitions": "The vertex count is twice the natural parameter plus one, and its finite index type reindexes the source vertex set bijectively.",
+      "dependencies": "Only the elementary parametrization of positive odd integers and invariance under vertex relabeling are used here.",
+      "hypotheses": "Positivity and oddness are built into the order before the graph is chosen. The graph hypotheses still apply at each order.",
+      "nonvacuity": "The order is always positive, so its finite vertex type has a base vertex. A full windmill supplies an eligible graph at each order.",
+      "quantifiers": "The outer universal binder covers every positive odd order exactly once because each such order is twice a unique natural number plus one.",
+      "scope_and_credit": "Braun and Bruegge specify odd order in Conjecture Five dot Six. The order restriction is part of their proposed extremum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the edge count is zero, and at order three it forces all three possible edges to be present.",
+      "clause": "comparison-class",
+      "conclusion": "Only graphs in this fixed-order and fixed-size class are compared with the full windmill expected to maximize the count.",
+      "definitions": "A simple graph has symmetric, irreflexive adjacency. Choosing only endpoint pairs in increasing order counts each undirected edge once.",
+      "dependencies": "The connected comparison class is confirmed by Definition One dot One and the paragraphs surrounding the original conjecture.",
+      "hypotheses": "The target requires connectivity and the exact edge count of three times the natural parameter. It admits neither disconnected graphs nor extra edges.",
+      "nonvacuity": "The required size is realized by the full windmill because identifying triangle hubs leaves all triangle edges distinct.",
+      "quantifiers": "For each order the target ranges over all simple graphs on the finite index type, which covers every source graph up to relabeling.",
+      "scope_and_credit": "The authors compare connected graphs with the same number of edges here. Their earlier odd-order conjecture allows arbitrary edge counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is handled by its unique normalized labeling and a reflexive path. This branch needs no convention about facets of an empty convex hull.",
+      "clause": "facet-count",
+      "conclusion": "For orders of at least three the counted subtype is in bijection with the facets of the convex hull of the signed differences of basis vectors on edges.",
+      "definitions": "A facet count is represented by the number of labelings that are zero at the base vertex, have adjacent differences of absolute value at most one, and whose edges with absolute difference one connect all vertices.",
+      "dependencies": "Definition Two dot One specifies the polytope. Theorem Two dot Three and the paragraph immediately after it justify the labeling model and its quotient by common translation.",
+      "hypotheses": "The original facet characterization applies to finite simple connected graphs. Translation by a common integer preserves both labeling conditions.",
+      "nonvacuity": "On a path from the base vertex each step changes the label by at most one. A simple path has length at most one less than the order, giving finitely many possible normalized labelings.",
+      "quantifiers": "Each candidate labeling assigns an integer to every vertex. The edge constraint and the tight-edge reachability condition range over all pairs of vertices.",
+      "scope_and_credit": "Braun and Bruegge record the facet characterization with credit to Higashitani, Jochemko, and Michałek. This characterization supplies the counting interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero triangles the retained hub is the entire graph. With one triangle the full windmill is the complete graph on three vertices.",
+      "clause": "windmill-attains-bound",
+      "conclusion": "Because the benchmark graph belongs to the class, a universal upper bound by its count says that the maximum is attained.",
+      "definitions": "Each triangle meets the others only at the common hub. It contributes two new vertices and three distinct edges.",
+      "dependencies": "Definition Five dot Four identifies the full windmill. Proposition Five dot Five supplies its count when applied to the nonempty wedge.",
+      "hypotheses": "The wedge is connected, undirected, and simple. Its vertex and edge counts coincide with the two parameters used to define the comparison class.",
+      "nonvacuity": "A full windmill can be put on the same finite vertex set as the quantified graphs by labeling the hub first and then the two remaining vertices of each triangle.",
+      "quantifiers": "For each positive odd order there is a specified full windmill. The same construction gives an admissible graph for every natural parameter.",
+      "scope_and_credit": "The full windmill construction is from Braun and Bruegge. Their conjecture asserts its extremality and allows any other graphs attaining the same value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph at order one is unique and has equality with itself. The universal comparison applies to all higher odd orders as well.",
+      "clause": "universal-maximality",
+      "conclusion": "The inequality places the arbitrary graph count on the left and the benchmark on the right. Its non-strict direction allows ties.",
+      "definitions": "The left side counts facets of the arbitrary input graph via normalized labelings. The right side is the full windmill count evaluated at that order.",
+      "dependencies": "The normalized labeling count comes from the facet characterization, and the exact count on the right comes from the authors’ windmill proposition.",
+      "hypotheses": "Connectivity and exact size appear as hypotheses on the arbitrary graph. There is no assumption that it is itself a windmill or a graph built from three paths.",
+      "nonvacuity": "The full windmill itself has the required order and size and realizes the comparison value, giving a genuine extremum problem.",
+      "quantifiers": "The upper bound is required separately for every qualifying graph at every positive odd order.",
+      "scope_and_credit": "This is the fixed-edge conjecture posed by Braun and Bruegge in Section Five. The earlier binomial-sum conjecture has a different comparison class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one triangle the benchmark is six. At order one the Lean upper bound is one and is dealt with by the singleton labeling count.",
+      "clause": "numeric-windmill-benchmark",
+      "conclusion": "Substituting the benchmark for the full windmill count preserves the upper-bound direction and leaves the quantified graph count unchanged.",
+      "definitions": "The exponent is the number of triangles in the full windmill, namely half of one less than the order. The base is six, the triangle facet count.",
+      "dependencies": "Lemma Two dot Five gives the triangle count and Proposition Two dot Seven gives multiplicativity for wedges. These are the inputs cited in the proof of Proposition Five dot Five.",
+      "hypotheses": "For orders of at least three the wedge contains at least one triangle, and the facet-count formula gives the numeric benchmark in the frozen statement.",
+      "nonvacuity": "For positive triangle counts the full windmill attains the stated numerical benchmark while satisfying the fixed edge count.",
+      "quantifiers": "The exponent depends only on the order. The benchmark is therefore fixed across all eligible graphs of that order.",
+      "scope_and_credit": "The numeric evaluation of the windmill is a proved result of Braun and Bruegge. The bound for arbitrary qualifying graphs is their separate open conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch adds no condition on higher orders and does not rely on assigning a geometric facet count to the empty generating set.",
+      "clause": "one-vertex-boundary",
+      "conclusion": "Both graphs in the source comparison coincide. The encoded consequence is the true bound of one on the unique normalized labeling.",
+      "definitions": "A simple graph on one vertex has no edges. There is one labeling with base label zero, and tight-edge reachability at the sole vertex is reflexive.",
+      "dependencies": "This boundary argument uses the singleton finite vertex type, irreflexivity of a simple graph, and reflexivity of the closure of the tight-edge relation.",
+      "hypotheses": "The single vertex graph is connected and has the required zero edges. No nontrivial edge condition is imposed at this order.",
+      "nonvacuity": "The singleton full windmill and the unique normalized labeling witness that both the graph class and the labeling subtype are inhabited in this branch.",
+      "quantifiers": "The zero value of the natural parameter is included in the outer binder. The resulting vertex type contains just the base vertex.",
+      "scope_and_credit": "The original windmill conjecture specifies odd order. The frozen statement makes the innocuous singleton comparison explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "de0da23b15d81e9a38bad467087505d4936dc38af2c02259a90cae9a23f0db58",
+  "repository": "lean4human/L4H-20261211-064020-8005-FullWindmillsMaximizeSymmetricEdgePolytopeFacets",
+  "reviewer_operation": "site-review-P7Uj8qYuDfvbd6MPdeA16iWoHEXuRl1FJxmvjvrqnC8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover positive odd order, all eligible simple connected graphs and their exact edge count, the polytope and its normalized labeling count, the admissibility of the full windmill, the universal direction of the comparison, the evaluated benchmark, and the singleton case. Together these recover the complete proposed maximum on page twenty-one. Proposition Five dot Five computes the benchmark alone. The fixed declaration for the separate binomial-sum conjecture does not solve this universal graph comparison.",
+  "source_digest": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be",
+  "target_id": "proposition"
+}
