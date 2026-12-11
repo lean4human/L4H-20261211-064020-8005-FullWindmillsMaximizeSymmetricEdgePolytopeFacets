@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064020-8005-FullWindmillsMaximizeSymmetricEdgePolytopeFacets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such $n$ and every such $G$, the full windmill attains the maximum facet count, so\n\n$$N(G)\\le N(\\mathrm{WM}(n)).$$\n\nFor $n\\ge 3$, Proposition 5.5 gives $N(\\mathrm{WM}(n))=6^{(n-1)/2}$, making the conjecture equivalent to the upper bound $N(G)\\le 6^{(n-1)/2}$. For $n=1$, the two graphs coincide.",
+          "title": "Braun–Bruegge Conjecture 5.6 on full windmills and facet counts",
+          "value": "The conjecture identifies a graph attaining the largest possible symmetric edge polytope facet count among connected simple graphs of the prescribed odd order and edge count."
+        },
+        "zh": {
+          "statement": "对每个这样的 $n$ 及每个满足条件的 $G$，满风车图取得最大棱面数，即\n\n$$N(G)\\le N(\\mathrm{WM}(n)).$$\n\n当 $n\\ge 3$ 时，命题 5.5 给出 $N(\\mathrm{WM}(n))=6^{(n-1)/2}$，因此猜想等价于上界 $N(G)\\le 6^{(n-1)/2}$。当 $n=1$ 时，两图相同。",
+          "title": "关于满风车图棱面数极大性的 Braun–Bruegge 猜想 5.6",
+          "value": "猜想给出在指定奇数顶点数及边数的连通简单图中取得对称边多胞体最大棱面数的图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Braun",
+          "Kaitlin Bruegge"
+        ],
+        "locator": "Section Five, page twenty-one, Conjecture Five dot Six.",
+        "path": "README.md",
+        "prior_credit": "Benjamin Braun and Kaitlin Bruegge posed the conjecture and computed the full windmill facet count in Proposition Five dot Five. The target counts normalized integer labelings using the facet characterization credited to Akihiro Higashitani, Katharina Jochemko, and Mateusz Michałek in Theorem Two dot Three.",
+        "revision": "993f788b8f1a7df3f7d2a8187d38cef4ff9e480e",
+        "sha256": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be"
+      },
+      "state": "preparing",
+      "target_digest": "c3f84cb78ed9a41129634aaa74730001aae630db594a836ecc8952237438bdf5"
+    }
+  }
 }
