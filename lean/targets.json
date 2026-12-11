@@ -24,6 +24,30 @@
           "value": "猜想给出在指定奇数顶点数及边数的连通简单图中取得对称边多胞体最大棱面数的图。"
         }
       },
+      "review": {
+        "boundary_cases": "At order one the only graph agrees with the singleton full windmill and has a single normalized labeling. At order three the size condition forces the triangle. Larger odd orders are all covered by the same binders.",
+        "correspondence": {
+          "conclusion": "Every graph in the fixed-order, fixed-size class has facet count at most that of the full windmill. The benchmark is six raised to the number of triangles, with the trivial singleton treated separately.",
+          "correspondence": "Sorted adjacent endpoint pairs count undirected edges once. Setting the base label to zero chooses one representative up to addition of a common constant. Reachability along adjacent vertices with label difference of absolute value one captures the spanning connected tight-edge graph.",
+          "definitions": "The source defines the polytope as the convex hull of the signed differences of standard basis vectors indexed by edges. The target represents its facet count by normalized integer labelings via the source’s facet characterization.",
+          "hypotheses": "The graph is finite, simple, undirected and connected. Its positive odd order is twice the natural parameter plus one. Its edge count is exactly three times that parameter.",
+          "reviewer": "site-review-P7Uj8qYuDfvbd6MPdeA16iWoHEXuRl1FJxmvjvrqnC8",
+          "scope": "The target represents the separately posed fixed-edge conjecture on page twenty-one. The all-edge-count odd-order conjecture is stronger, and the earlier binomial-sum conjecture has a different quantified domain.",
+          "source_statement": "The fourth arXiv version, Section Five, page twenty-one, Conjecture Five dot Six, asserts that the full windmill is a facet maximizer at the prescribed odd order and number of edges."
+        },
+        "dependencies": "The comparison class is explained in Definition One dot One and around the conjecture. Definition Two dot One and Theorem Two dot Three give the polytope and facet-label correspondence. Definition Five dot Four and Proposition Five dot Five specify the full windmill and its facet count.",
+        "domains": "The order parameter is a natural number. Vertices form a finite type indexed from zero. Graphs have simple adjacency and labelings take integer values. Both sides of the resulting comparison are natural numbers.",
+        "evidence": {
+          "audit_sha256": "a8573c7294fd7b963463d3da477d357abe9297cbc8a249b10ca6685c93fbef4e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de0da23b15d81e9a38bad467087505d4936dc38af2c02259a90cae9a23f0db58"
+        },
+        "nonvacuity": "At each order the full windmill is an eligible competitor. Normalized labelings form a finite set because paths from the base vertex give a uniform bound on the absolute value of each label.",
+        "preparer": "site-publication-993f788b8f1a7df3f7d2a8187d38cef4ff9e480e",
+        "reviewer": "site-review-P7Uj8qYuDfvbd6MPdeA16iWoHEXuRl1FJxmvjvrqnC8",
+        "source_sha256": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be",
+        "target_digest": "c3f84cb78ed9a41129634aaa74730001aae630db594a836ecc8952237438bdf5"
+      },
       "source": {
         "authors": [
           "Benjamin Braun",
@@ -35,7 +59,7 @@
         "revision": "993f788b8f1a7df3f7d2a8187d38cef4ff9e480e",
         "sha256": "3b2f5b2c9cb62248b404c8812abf7447a616ea70f899fdf19eb0a50c213ee0be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3f84cb78ed9a41129634aaa74730001aae630db594a836ecc8952237438bdf5"
     }
   }
